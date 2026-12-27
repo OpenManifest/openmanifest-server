@@ -1,0 +1,73 @@
+# Copied into every new parasailing operator by Presets::Apply (GENERALISATION §5). Prices are 0 (the owner sets them in
+# the wizard's review step); the ages, body masses and flight limits are starting points the owner reviews against their
+# canopy and winch manuals and local rules, not regulatory values.
+roles:
+  customer:
+    default: true
+    default_certified: true
+    permissions: [readLoad, createSlot]
+  captain:
+    permissions: [readLoad, readUser]
+  winch_operator:
+    permissions: [readLoad, readUser]
+  front_desk:
+    permissions:
+      - readLoad
+      - createLoad
+      - updateLoad
+      - createSlot
+      - updateSlot
+      - deleteSlot
+      - createUserSlot
+      - createPrepaidSlot
+      - createUserSlotWithSelf
+      - updateUserSlot
+      - deleteUserSlot
+      - createUserTransaction
+      - readUserTransactions
+      - readUser
+      - updateUser
+      - viewUserActivity
+      - viewStatistics
+  admin:
+    permissions: all
+  owner:
+    permissions: all
+# The captain drives the boat and the winch operator flies the canopy; crew do not take a passenger's place
+crew_roles:
+  - { key: captain, name: Captain, scope: load, required: true, occupies_slot: false }
+  - { key: winch_operator, name: Winch operator, scope: load, required: true, occupies_slot: false }
+destinations: []
+# One place for each rider; the places of one flight share a group number
+ticket_types:
+  - name: Solo flight
+    cost_cents: 0
+    allow_manifesting_self: true
+    participant_limits: { min_age: 6, min_body_mass_kg: 30, max_body_mass_kg: 135 }
+    group_limits: { max_group_size: 1, max_group_body_mass_kg: 135 }
+  - name: Tandem flight
+    cost_cents: 0
+    allow_manifesting_self: true
+    participant_limits: { min_age: 6, min_body_mass_kg: 30, max_body_mass_kg: 135 }
+    group_limits: { max_group_size: 2, max_group_body_mass_kg: 200 }
+  - name: Triple flight
+    cost_cents: 0
+    allow_manifesting_self: true
+    participant_limits: { min_age: 6, min_body_mass_kg: 30, max_body_mass_kg: 135 }
+    group_limits: { max_group_size: 3, max_group_body_mass_kg: 205 }
+extras: []
+activity_types: []
+equipment_kinds:
+- key: harness
+  name: Harness
+  attribute_schema:
+    size: { label: Size, type: enum, values: [child, S, M, L, XL] }
+  service_interval_days: 90
+  inspection_valid_days: 30
+  required_by: {}
+  inspection_form: harness_check
+inspection_forms:
+  harness_check:
+  - { label: Webbing and stitching sound?, valueType: boolean, value: }
+  - { label: Buckles and quick links secure?, valueType: boolean, value: }
+  - { label: Tow bar attachment sound?, valueType: boolean, value: }

@@ -1,0 +1,13 @@
+# Demo data of the template (not copied into operators): the demo generator and the dev seed create one demo parasailing
+# operator from it with Demo::Generators::TemplateOperator
+name: Blue Horizon Parasail
+certification_bodies: []
+vehicles:
+  - { name: High Flyer, registration: PS-201, capacity: 12 }
+people:
+  - { name: Cam Captain, role: captain, date_of_birth: "1980-09-09" }
+  - { name: Wes Winch, role: winch_operator, date_of_birth: "1990-12-01" }
+  - { name: Alex Aloft, role: customer, date_of_birth: "1992-02-02", body_mass_kg: 80, emergency_contact: "Sam Aloft 0400 212 323" }
+  - { name: Bo Breeze, role: customer, date_of_birth: "1989-06-15", body_mass_kg: 75, emergency_contact: "Kim Breeze 0400 434 545" }
+  - { name: Coco Cloud, role: customer, date_of_birth: "1998-10-20", body_mass_kg: 68, emergency_contact: "Lee Cloud 0400 656 767" }
+guests: []

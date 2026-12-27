@@ -1,0 +1,29 @@
+# Terminology of the tandem-paragliding template (one / other forms); the client's 'terms' namespace
+terms:
+  operator: { one: Paragliding operator, other: Paragliding operators }
+  member: { one: Client, other: Clients }
+  vehicle: { one: Van, other: Vans }
+  load: { one: Shuttle, other: Shuttles }
+  slot: { one: Place, other: Places }
+  ticket: { one: Ticket, other: Tickets }
+  extra: { one: Extra, other: Extras }
+  destination: { one: Launch site, other: Launch sites }
+  activity: { one: Activity, other: Activities }
+  crew:
+    driver: { one: Driver, other: Drivers }
+  escort: { one: Tandem pilot, other: Tandem pilots }
+  guest: { one: Passenger, other: Passengers }
+  certification_body: { one: Association, other: Associations }
+  certification: { one: Rating, other: Ratings }
+  equipment: { one: Equipment, other: Equipment }
+  inspection: { one: Inspection, other: Inspections }
+  service_due: { one: Check due, other: Checks due }
+  daily_log: { one: Flight log, other: Flight logs }
+  call: { one: Call, other: Calls }
+  load_count: { one: Flight, other: Flights }
+  state:
+    open: { one: Open, other: Open }
+    boarding: { one: Boarding, other: Boarding }
+    departed: { one: On the way, other: On the way }
+    completed: { one: Flown, other: Flown }
+    cancelled: { one: Cancelled, other: Cancelled }

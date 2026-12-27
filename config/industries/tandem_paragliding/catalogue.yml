@@ -1,0 +1,28 @@
+# Global catalogue of the tandem-paragliding template, seeded once by Setup::Global::Seeds. Each body issues a "Tandem
+# pilot rating" (a qualification, no levels). "Operator-issued" is for an operator that checks its own pilots.
+activity_types: []
+certification_bodies:
+  safa:
+    name: Sports Aviation Federation of Australia
+    slug: safa
+    qualifications:
+    - name: Tandem pilot rating
+      slug: tandem_pilot
+  bhpa:
+    name: British Hang Gliding and Paragliding Association
+    slug: bhpa
+    qualifications:
+    - name: Tandem pilot rating
+      slug: tandem_pilot
+  ushpa:
+    name: United States Hang Gliding and Paragliding Association
+    slug: ushpa
+    qualifications:
+    - name: Tandem pilot rating
+      slug: tandem_pilot
+  paragliding_operator:
+    name: Operator-issued paragliding ratings
+    slug: paragliding_operator
+    qualifications:
+    - name: Tandem pilot rating
+      slug: tandem_pilot
