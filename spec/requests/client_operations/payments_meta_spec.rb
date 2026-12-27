@@ -407,12 +407,12 @@ RSpec.describe "Client operations: payments, activity and meta" do
       expect(json.dig(:data, :activityTypes).pluck(:id)).to match_array(ActivityType.allowed_for([fun_jumper]).map { |j| j.id.to_s })
     end
 
-    # P7.24: with the dive types seeded, a dropzone lists only the activity types its template enables
+    # P7.24: with the dive types seeded, an operator lists only the activity types its template enables
     it "lists only the activity types an operator offers" do
-      dropzone = Setup::Operators::CreateOperator.run!(owner: owner_user, industry: "skydiving", name: "DZ", time_zone: "Australia/Brisbane",
+      operator = Setup::Operators::CreateOperator.run!(owner: owner_user, industry: "skydiving", name: "DZ", time_zone: "Australia/Brisbane",
                                                        certification_body_ids: [CertificationBody.find_by!(slug: "apf").id])
 
-      json = client_operation("ActivityTypes", variables: { operatorId: dropzone.id.to_s }, as: user)
+      json = client_operation("ActivityTypes", variables: { operatorId: operator.id.to_s }, as: user)
 
       expect(json.dig(:data, :activityTypes).pluck(:name)).to include("Freefly")
       expect(json.dig(:data, :activityTypes).pluck(:name)).not_to include("Wreck dive")

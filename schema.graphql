@@ -4220,7 +4220,7 @@ type User implements AnyResource {
   email: String
 
   """
-  Who to call for the member (name and phone): the passenger list shows it
+  Who to call for the member (name and phone): the guest list shows it
   """
   emergencyContact: String
   equipment: [Equipment!]
