@@ -51,8 +51,7 @@ type ApplePayload {
   authenticatable: User
 
   """
-  Authentication credentials. Null if after signUp resource is not active for
-  authentication (e.g. Email confirmation required).
+  Authentication credentials. Null if after signUp resource is not active for authentication (e.g. Email confirmation required).
   """
   credentials: Credential
   errors: [String!]
@@ -937,9 +936,7 @@ type EligibilityResult {
   bypassed: Boolean!
 
   """
-  The rule: capacity, membership, credits, double_manifest, activity,
-  certification, equipment, equipment_inspection, equipment_service, age,
-  body_mass, group, payload, escort
+  The rule: capacity, membership, credits, double_manifest, activity, certification, equipment, equipment_inspection, equipment_service, age, body_mass, group, payload, escort
   """
   code: String!
   expiresAt: Int
@@ -1205,8 +1202,7 @@ type FacebookPayload {
   authenticatable: User
 
   """
-  Authentication credentials. Null if after signUp resource is not active for
-  authentication (e.g. Email confirmation required).
+  Authentication credentials. Null if after signUp resource is not active for authentication (e.g. Email confirmation required).
   """
   credentials: Credential
   errors: [String!]
@@ -1379,8 +1375,7 @@ What an industry template says about bookings (the booking plan builds on it)
 """
 type IndustryBooking {
   """
-  How a booking reaches the manifest: CHECKIN (put on a load when the person
-  arrives) or LOAD (made for a load scheduled ahead)
+  How a booking reaches the manifest: CHECKIN (put on a load when the person arrives) or LOAD (made for a load scheduled ahead)
   """
   manifestLink: ManifestLink!
 }
@@ -3451,8 +3446,7 @@ input SettingsInput {
   requireMembership: Boolean
 
   """
-  The units shown: { altitude: "ft" | "m", depth, distance: "km" | "nmi" | "mi"
-  | "m", mass: "kg" | "lb", speed: "kn" | "kmh" | "mph", temperature: "c" | "f" }
+  The units shown: { altitude: "ft" | "m", depth, distance: "km" | "nmi" | "mi" | "m", mass: "kg" | "lb", speed: "kn" | "kmh" | "mph", temperature: "c" | "f" }
   """
   units: JSON
 }
@@ -3464,8 +3458,7 @@ type SignUpPayload {
   authenticatable: User
 
   """
-  Authentication credentials. Null if after signUp resource is not active for
-  authentication (e.g. Email confirmation required).
+  Authentication credentials. Null if after signUp resource is not active for authentication (e.g. Email confirmation required).
   """
   credentials: Credential
   errors: [String!]
@@ -4404,8 +4397,7 @@ input VehicleInput {
   hours: Int
 
   """
-  One of the operator's vehicle kinds (a helicopter or an aeroplane, a balloon
-  or its chase vehicle); the main kind when left out
+  One of the operator's vehicle kinds (a helicopter or an aeroplane, a balloon or its chase vehicle); the main kind when left out
   """
   kind: String
   maxPayloadKg: Float
