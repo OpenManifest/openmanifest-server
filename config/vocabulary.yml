@@ -12,6 +12,9 @@
 allow:
   # Skydiving keeps its own words
   - config/industries/skydiving/**
+  # Industry templates are terminology data: each one says its own trade's words (a balloon carries passengers, a
+  # scenic flight's aircraft lands, a fishing licence). Code is checked; the template files are not.
+  - config/industries/**
   - app/**/skydiving/**
   - app/features/skydiving/**
   # History and prose
@@ -54,6 +57,7 @@ allow:
   - app/interactions/certifications/providers/apf.rb
   # Backend: the demo seed builds a skydiving operator with its rigs (as db/seeds/dev_baseline.rb does)
   - db/seeds/demo.rb
+  - db/seeds/perf_scale.rb
   # Backend: built files of the old web client, whose file names say LICENSE
   - public/asset-manifest.json
   - public/precache-manifest.*.js
@@ -67,6 +71,15 @@ allow:
   - spec/models/equipment_kinds_spec.rb
   - spec/requests/equipment_kinds_requests_spec.rb
   - spec/models/certifications_spec.rb
+  # Backend specs that quote the words a template shows its operator ("Rig", "Dropzone", "Passenger", "Landed")
+  - spec/models/industry_spec.rb
+  - spec/models/notifications_spec.rb
+  - spec/models/server_copy_spec.rb
+  - spec/models/scenic_balloon_spec.rb
+  - spec/models/whale_fishing_spec.rb
+  - spec/requests/client_operations/flight_log_spec.rb
+  - spec/requests/client_operations/guest_list_spec.rb
+  - spec/requests/client_operations/operators_spec.rb
   # Client test data of the seeded skydiving operator (its rig kind, "Dropzone" name and template words)
   - app/__fixtures__/**
   - app/__tests__/manifest/__mocks__/**
