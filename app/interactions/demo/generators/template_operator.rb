@@ -31,7 +31,7 @@ class Demo::Generators::TemplateOperator < ApplicationInteraction
       membership.save!
       grant_acting(membership)
       certify(user, attrs) if attrs["certification"]
-      certify(user, attrs["licence"]) if attrs["licence"]
+      qualify(user, attrs["licence"]) if attrs["licence"]
       membership.refresh_certification_level
     end
   end
@@ -81,7 +81,7 @@ class Demo::Generators::TemplateOperator < ApplicationInteraction
   end
 
   # A licence of a body that issues qualifications only (a fishing licence): the card has no level, the licence expires
-  def certify(user, licence)
+  def qualify(user, licence)
     body = ::CertificationBody.find_by!(slug: licence.fetch("body"))
     held = ::UserCertification.find_or_create_by!(user: user, certification_body: body)
     qualification = body.qualifications.find_by!(slug: licence.fetch("qualification", "fishing_licence"))
