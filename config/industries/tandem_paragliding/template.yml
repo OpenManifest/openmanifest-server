@@ -1,0 +1,37 @@
+# Tandem paragliding: a van shuttles tandem passengers and their pilots to a launch site; each passenger flies with one
+# pilot (the escort, who needs a tandem pilot rating) within body-mass and age limits; wings and harnesses are inspected;
+# the daily log is the flight log (_aviation) (GENERALISATION §1, §5, §10, §11)
+slug: tandem_paragliding
+extends: _aviation
+name: Tandem paragliding
+description: Van shuttles to launch sites, one rated pilot for each passenger, wing and harness inspections
+icon: paragliding
+vehicle_kinds: [van]
+crew_roles: [driver]
+modules:
+  destinations: { kinds: [site], scope: per_load, max_per_load: 1 }
+  activities: false
+  # The pilots' ratings: what lets a member escort a passenger
+  certifications: {}
+  equipment: { rentals: false, personal: true }
+  # A passenger rides as the guest of their tandem pilot, who takes a place on the van too
+  escorts: {}
+  crew: {}
+  # Each rider's body mass and age; the van's payload is not a flying limit
+  limits: { mass: true, age: true, payload: false }
+units: { altitude: m, distance: km, mass: kg, temperature: c, speed: kmh }
+call_schedule_minutes: [30, 15]
+# Starting values of the operator's rules; the operator owns them afterwards
+settings:
+  require_equipment_inspection: false
+  require_certification: false
+  require_credits: false
+  require_membership: false
+  allow_negative_credits: false
+  allow_manifest_bypass: false
+  allow_double_manifesting: false
+  require_equipment: false
+  require_equipment_in_service: false
+  allow_self_manifest: true
+# A booking is turned into a place on a shuttle by staff on the day (GENERALISATION §17)
+booking: { manifest_link: checkin }

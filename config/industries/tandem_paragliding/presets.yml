@@ -1,0 +1,84 @@
+# Copied into every new tandem-paragliding operator by Presets::Apply (GENERALISATION §5). Prices are 0 (the owner sets
+# them in the wizard's review step); the body-mass and age limits, the inspection intervals and the checklists are
+# starting points the owner reviews with their pilots' association and the wing's manual, not regulatory values.
+roles:
+  customer:
+    default: true
+    default_certified: true
+    permissions: [readLoad, createSlot]
+  tandem_pilot:
+    permissions: [readLoad, readUser, createSlot, createUserSlotWithSelf, actAsEquipmentInspector]
+  driver:
+    permissions: [readLoad, readUser]
+  front_desk:
+    permissions:
+      - readLoad
+      - createLoad
+      - updateLoad
+      - createSlot
+      - updateSlot
+      - deleteSlot
+      - createUserSlot
+      - createPrepaidSlot
+      - createUserSlotWithSelf
+      - updateUserSlot
+      - deleteUserSlot
+      - createUserTransaction
+      - readUserTransactions
+      - readUser
+      - updateUser
+      - viewUserActivity
+      - viewStatistics
+  admin:
+    permissions: all
+  owner:
+    permissions: all
+# The shuttle's driver does not take a place on the manifest
+crew_roles:
+  - { key: driver, name: Driver, scope: vehicle, required: true, occupies_slot: false }
+# Launch sites (the owner names their own)
+destinations:
+  - { name: North launch, kind: site }
+  - { name: South launch, kind: site }
+# The pilot books the place and brings one passenger as their guest
+ticket_types:
+  - name: Tandem flight
+    cost_cents: 0
+    allow_manifesting_self: true
+    requires_escort: true
+    escort_capacity: 1
+    escort_qualification: tandem_pilot
+    participant_limits: { min_age: 12, min_body_mass_kg: 35, max_body_mass_kg: 110 }
+extras: []
+activity_types: []
+equipment_kinds:
+- key: wing
+  name: Wing
+  attribute_schema:
+    size: { label: Size, type: string }
+    max_take_off_mass_kg: { label: Maximum take-off mass, type: integer, min: 0, unit: mass }
+  service_interval_days: 365
+  inspection_valid_days: 365
+  required_by: {}
+  inspection_form: wing_check
+- key: harness
+  name: Harness
+  attribute_schema:
+    size: { label: Size, type: string }
+    reserve: { label: Reserve parachute, type: string }
+  # The reserve is repacked every 180 days
+  service_interval_days: 180
+  inspection_valid_days: 180
+  required_by: {}
+  inspection_form: harness_check
+inspection_forms:
+  wing_check:
+  - { label: Canopy free of tears and repairs sound?, valueType: boolean, value: }
+  - { label: Lines undamaged and trim checked?, valueType: boolean, value: }
+  - { label: Risers, maillons and brake handles sound?, valueType: boolean, value: }
+  - { label: Porosity within the manufacturer's limit?, valueType: boolean, value: }
+  harness_check:
+  - { label: Webbing and buckles sound?, valueType: boolean, value: }
+  - { label: Carabiners within their service life?, valueType: boolean, value: }
+  - { label: Passenger spreader bars sound?, valueType: boolean, value: }
+  - { label: Reserve repacked and handle secure?, valueType: boolean, value: }

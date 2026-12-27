@@ -1,0 +1,35 @@
+# Parasailing: a boat flies solo, tandem and triple flights. A flight is a group of places (`group_number`) with a
+# limit on its size and combined body mass, and every rider has a minimum age and body mass; the daily log is the
+# passenger list (_water) (GENERALISATION §1, §5, §11)
+slug: parasailing
+extends: _water
+name: Parasailing
+description: Boats that fly solo, tandem and triple flights within weight limits
+icon: parachute
+vehicle_kinds: [boat]
+crew_roles: [captain, winch_operator]
+modules:
+  # Flights go up from the boat: there is nowhere to name
+  destinations: false
+  activities: false
+  certifications: false
+  equipment: { rentals: false, personal: false }
+  escorts: false
+  crew: {}
+  # Each rider's age and body mass, and each flight's combined body mass and size
+  limits: { mass: true, age: true, payload: false }
+call_schedule_minutes: [30, 15]
+# Starting values of the operator's rules; the operator owns them afterwards
+settings:
+  require_equipment_inspection: false
+  require_certification: false
+  require_credits: false
+  require_membership: false
+  allow_negative_credits: false
+  allow_manifest_bypass: false
+  allow_double_manifesting: false
+  require_equipment: false
+  require_equipment_in_service: false
+  allow_self_manifest: true
+# A booking is for a trip that is scheduled ahead (GENERALISATION §17)
+booking: { manifest_link: load }

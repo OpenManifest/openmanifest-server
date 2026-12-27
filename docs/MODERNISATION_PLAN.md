@@ -5862,7 +5862,7 @@ Size: M
 Fixes: none
 
 ### P7.27 — Add the tandem-paragliding and parasailing templates
-Status: todo
+Status: done
 Repo: both
 Depends on: P7.26
 Branch: modernise/p7-27-paragliding-parasailing

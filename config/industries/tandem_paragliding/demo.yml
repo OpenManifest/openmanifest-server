@@ -1,0 +1,17 @@
+# Demo data of the template (not copied into operators): the demo generator and the dev seed create one demo
+# tandem-paragliding operator from it with Demo::Generators::TemplateOperator
+name: Thermal Ridge Paragliding
+certification_bodies: [safa]
+vehicles:
+  - { name: Shuttle van, registration: PG-101, capacity: 12 }
+people:
+  - { name: Piper Pilot, role: tandem_pilot, date_of_birth: "1984-02-11", body_mass_kg: 72, licence: { body: safa, qualification: tandem_pilot, expires_on: "2029-12-31" } }
+  - { name: Rory Pilot, role: tandem_pilot, date_of_birth: "1979-10-02", body_mass_kg: 80, licence: { body: safa, qualification: tandem_pilot, expires_on: "2029-12-31" } }
+  - { name: Sasha Pilot, role: tandem_pilot, date_of_birth: "1991-07-19", body_mass_kg: 65, licence: { body: safa, qualification: tandem_pilot, expires_on: "2029-12-31" } }
+  - { name: Toni Pilot, role: tandem_pilot, date_of_birth: "1988-03-27", body_mass_kg: 70 }
+  - { name: Devi Driver, role: driver, date_of_birth: "1975-05-23" }
+  - { name: Cleo Client, role: customer, date_of_birth: "1993-08-08", emergency_contact: "Max Client 0400 101 202" }
+guests:
+  - { name: Jules Flyer, date_of_birth: "1996-04-12", body_mass_kg: 68 }
+  - { name: Kit Flyer, date_of_birth: "1987-11-30", body_mass_kg: 82 }
+  - { name: Lou Flyer, date_of_birth: "2001-01-17", body_mass_kg: 59 }
